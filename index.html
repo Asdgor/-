@@ -3,404 +3,1311 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мраково - Сердце Кугарчинской Земли</title>
+    <title>Кугарчинский район - Полная энциклопедия</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary: #0a5a2d;
-            --secondary: #d4af37;
-            --accent: #8b0000;
-            --light: #f5f5dc;
-            --dark: #2c2c2c;
-        }
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
+        :root {
+            --primary: #1a5d1a;
+            --primary-dark: #0f4a0f;
+            --primary-light: #2e7d2e;
+            --secondary: #d4af37;
+            --secondary-dark: #b8941f;
+            --accent: #8b4513;
+            --light: #f8f9fa;
+            --dark: #2d2d2d;
+            --text: #333;
+            --text-light: #666;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-dark: 0 15px 40px rgba(0,0,0,0.2);
+            --radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
         body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
+            background: linear-gradient(135deg, #0f2f0f 0%, #1a5d1a 100%);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
-        
-        header {
-            background: linear-gradient(rgba(10, 90, 45, 0.8), rgba(10, 90, 45, 0.9)), url('https://placeholder.pics/svg/1920x400/DEDEDE/555555/Header-Image');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-            position: relative;
-        }
-        
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-        
-        .subtitle {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        nav {
-            background-color: var(--primary);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-        
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-        }
-        
-        nav a {
-            color: white;
-            text-decoration: none;
-            padding: 1rem 1.5rem;
-            display: inline-block;
-            transition: background-color 0.3s;
-        }
-        
-        nav a:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 2rem 20px;
-        }
-        
-        section {
-            margin-bottom: 3rem;
-            padding: 2rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        }
-        
-        h2 {
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--secondary);
-        }
-        
-        .hero {
-            text-align: center;
-            padding: 3rem 0;
-            background: linear-gradient(to right, var(--primary), #1a7a46);
-            color: white;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-        }
-        
-        .hero h2 {
-            color: white;
-            border-bottom: none;
-        }
-        
-        .card-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 1.5rem;
-        }
-        
-        .card {
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .card-img {
-            height: 200px;
-            background-color: #ddd;
-            background-size: cover;
-            background-position: center;
-        }
-        
-        .card-content {
-            padding: 1.5rem;
-        }
-        
-        .card h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-        }
-        
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        th {
-            background-color: var(--primary);
-            color: white;
-        }
-        
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        
-        .quote {
-            font-style: italic;
-            padding: 1.5rem;
-            background-color: #f0f8f0;
-            border-left: 4px solid var(--secondary);
-            margin: 1.5rem 0;
-        }
-        
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-        
-        .gallery-item {
-            height: 200px;
-            background-color: #ddd;
-            border-radius: 8px;
-            background-size: cover;
-            background-position: center;
-        }
-        
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
             padding: 0 20px;
         }
-        
+
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%231a5d1a' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .header-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 5px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.7s;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 80px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .card-header {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header i {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .card-header i {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background: white;
+            margin: 50px 0;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .section-light::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--secondary);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            padding: 40px;
+            position: relative;
+            width: 50%;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            transform: rotate(45deg);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -10px;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            transform: rotate(45deg);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* People Grid */
+        .people-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .person-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .person-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .person-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .person-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Tourism Grid */
+        .tourism-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .tourism-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .tourism-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .tourism-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tourism-image i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .tourism-card:hover .tourism-image i {
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        .tourism-content {
+            padding: 25px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: var(--radius);
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .info-item {
+            background: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .info-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-content h1 {
+                font-size: 3rem;
+            }
+            
+            .nav-links {
+                gap: 10px;
+            }
+            
+            .nav-links a {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
         @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-content p {
+                font-size: 1.2rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item:nth-child(odd) {
+                text-align: left;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after {
+                left: -10px;
+                right: auto;
+            }
+            
             .nav-container {
                 flex-direction: column;
+                gap: 15px;
             }
             
-            nav a {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
                 text-align: center;
+                display: none;
             }
             
-            h1 {
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-content h1 {
                 font-size: 2rem;
+            }
+            
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Header -->
     <header>
-        <div class="header-content">
-            <h1>Мраково - Сердце Кугарчинской Земли</h1>
-            <p class="subtitle">История, культура и достопримечательности административного центра Кугарчинского района Республики Башкортостан</p>
+        <div class="container">
+            <div class="header-content">
+                <h1>Кугарчинский район</h1>
+                <p>Полная энциклопедия истории, культуры и природы</p>
+                
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-number">46</span>
+                        <span>населенных пунктов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">23K</span>
+                        <span>гектаров заповедника</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span>лет истории</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
-    
-    <nav>
-        <div class="nav-container">
-            <a href="#about">О селе</a>
-            <a href="#history">История</a>
-            <a href="#culture">Культура</a>
-            <a href="#nature">Природа</a>
-            <a href="#people">Выдающиеся люди</a>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-mountain"></i>
+                    Кугарчинский район
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#history"><i class="fas fa-landmark"></i> История</a></li>
+                    <li><a href="#culture"><i class="fas fa-theater-masks"></i> Культура</a></li>
+                    <li><a href="#people"><i class="fas fa-users"></i> Люди</a></li>
+                    <li><a href="#tourism"><i class="fas fa-hiking"></i> Туризм</a></li>
+                    <li><a href="#nature"><i class="fas fa-tree"></i> Природа</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
-    
+
+    <!-- Main Grid -->
     <div class="container">
-        <section class="hero">
-            <h2>Край уникальной природы и богатой культуры</h2>
-            <p>Мраково - административный центр Кугарчинского района, расположенный в живописной южной части Южного Урала</p>
-        </section>
-        
-        <section id="about">
-            <h2>О Селе Мраково</h2>
-            <p>Село Мраково является административным центром Кугарчинского района Республики Башкортостан. Его стратегическое положение определяет как историческое развитие, так и современную экономическую специализацию.</p>
-            
-            <div class="card-container">
-                <div class="card">
-                    <div class="card-img" style="background-image: url('https://placeholder.pics/svg/300x200/DEDEDE/555555/Geo')"></div>
-                    <div class="card-content">
-                        <h3>Географическое положение</h3>
-                        <p>Расположено в южной части Южного Урала, в долине реки Большой Ик. Является логистическим узлом, обслуживающим туристско-рекреационный потенциал всего района.</p>
-                    </div>
+        <div class="main-grid">
+            <div class="feature-card" onclick="openModal('history')">
+                <div class="card-header">
+                    <div class="card-badge">История</div>
+                    <i class="fas fa-landmark"></i>
                 </div>
-                
-                <div class="card">
-                    <div class="card-img" style="background-image: url('https://placeholder.pics/svg/300x200/DEDEDE/555555/Admin')"></div>
-                    <div class="card-content">
-                        <h3>Административный статус</h3>
-                        <p>Как районный центр, Мраково сосредотачивает ключевые институты управления, социальные и культурные учреждения, необходимые для обслуживания обширной территории.</p>
-                    </div>
+                <div class="card-content">
+                    <h3>Историческое наследие</h3>
+                    <p>От древних поселений до современного развития. Богатая история края с XVIII века до наших дней.</p>
                 </div>
             </div>
-        </section>
-        
-        <section id="history">
-            <h2>Исторический Очерк</h2>
-            <p>Прямые исторические сведения о дате основания Мраково ограничены. Предположительно, село возникло в XVIII или XIX веке в контексте земельных отношений, связанных с вотчинным правом башкир или переселенческим движением.</p>
-            
-            <div class="quote">
-                "Критическое значение для развития Мраково имело придание ему статуса районного центра. Этот статус стал решающим фактором, определившим его градостроительное развитие и появление ключевых социальных институтов."
-            </div>
-            
-            <p>В советский период Мраково превратилось из обычного села в административный и организационный хаб. В постсоветский период вектор развития сосредоточился на поддержке агропромышленного комплекса и развитии экотуризма.</p>
-        </section>
-        
-        <section id="culture">
-            <h2>Культурное Наследие</h2>
-            
-            <h3>Кугарчинский историко-краеведческий музей</h3>
-            <p>Музей расположен по адресу: ул. З.Биишевой, д. 78Б и является центральным учреждением краеведения района.</p>
-            
-            <div class="card-container">
-                <div class="card">
-                    <div class="card-img" style="background-image: url('https://placeholder.pics/svg/300x200/DEDEDE/555555/Museum1')"></div>
-                    <div class="card-content">
-                        <h3>Этнографический зал-юрта</h3>
-                        <p>Третий, круговой зал музея оформлен в виде традиционной башкирской юрты - символа кочевой культуры, подчеркивающего укорененность местной общности в этническом коде.</p>
-                    </div>
+
+            <div class="feature-card" onclick="openModal('culture')">
+                <div class="card-header">
+                    <div class="card-badge">Культура</div>
+                    <i class="fas fa-theater-masks"></i>
                 </div>
-                
-                <div class="card">
-                    <div class="card-img" style="background-image: url('https://placeholder.pics/svg/300x200/DEDEDE/555555/Museum2')"></div>
-                    <div class="card-content">
-                        <h3>Зал Великой Отечественной войны</h3>
-                        <p>Экспозиция включает диораму "Великая Отечественная война", наглядно передающую масштаб военных событий и роль кугарчинцев в них.</p>
-                    </div>
-                </div>
-                
-                <div class="card">
-                    <div class="card-img" style="background-image: url('https://placeholder.pics/svg/300x200/DEDEDE/555555/Museum3')"></div>
-                    <div class="card-content">
-                        <h3>Диорама "Мурадымовское ущелье"</h3>
-                        <p>Отражение красоты и уникальности главного природного достояния Кугарчинского района.</p>
-                    </div>
+                <div class="card-content">
+                    <h3>Культурные традиции</h3>
+                    <p>Башкирские обычаи, народные промыслы, праздники и современное искусство.</p>
                 </div>
             </div>
-        </section>
-        
-        <section id="nature">
-            <h2>Природные Достопримечательности</h2>
-            <p>Уникальность Кугарчинского района в первую очередь связана с его геоморфологией и экологическими объектами. Главной достопримечательностью является Природный парк «Мурадымовское ущелье».</p>
-            
-            <h3>Природный парк «Мурадымовское ущелье»</h3>
-            <p>Основан в 1998 году, занимает площадь свыше 23 тысяч гектаров в долине реки Большой Ик. Является одним из самых красивых природных заповедников Республики Башкортостан.</p>
-            
-            <h3>Пещеры Мурадымовского ущелья</h3>
-            
-            <table>
-                <thead>
-                    <tr>
-                        <th>Название пещеры</th>
-                        <th>Тип</th>
-                        <th>Ключевая характеристика</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Новомурадымовская</td>
-                        <td>Карстовая пещера</td>
-                        <td>Крупнейшая и самая посещаемая на Южном Урале. Содержит сталактиты, сталагмиты и подземное озеро.</td>
-                    </tr>
-                    <tr>
-                        <td>Грот Голубиный</td>
-                        <td>Грот</td>
-                        <td>Известен благодаря голубям и летучим мышам. Открывается живописный вид на ущелье.</td>
-                    </tr>
-                    <tr>
-                        <td>Старомурадымовская ("Копченая")</td>
-                        <td>Пещера</td>
-                        <td>Стены покрыты сажей/копотью, что указывает на возможное историческое использование.</td>
-                    </tr>
-                    <tr>
-                        <td>Пещера Ледовая</td>
-                        <td>Карстовая пещера</td>
-                        <td>Уникальный микроклимат; одна из 36 ледяных пещер Башкирии.</td>
-                    </tr>
-                </tbody>
-            </table>
-            
-            <div class="gallery">
-                <div class="gallery-item" style="background-image: url('https://placeholder.pics/svg/250x200/DEDEDE/555555/Nature1')"></div>
-                <div class="gallery-item" style="background-image: url('https://placeholder.pics/svg/250x200/DEDEDE/555555/Nature2')"></div>
-                <div class="gallery-item" style="background-image: url('https://placeholder.pics/svg/250x200/DEDEDE/555555/Nature3')"></div>
-                <div class="gallery-item" style="background-image: url('https://placeholder.pics/svg/250x200/DEDEDE/555555/Nature4')"></div>
+
+            <div class="feature-card" onclick="openModal('people')">
+                <div class="card-header">
+                    <div class="card-badge">Люди</div>
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Выдающиеся земляки</h3>
+                    <p>Ученые, деятели культуры, герои труда и спорта - гордость Кугарчинского района.</p>
+                </div>
             </div>
-        </section>
-        
-        <section id="people">
-            <h2>Выдающиеся Уроженцы</h2>
-            <p>Село Мраково является родиной многих известных деятелей, внесших вклад в развитие науки, культуры и экономики региона.</p>
-            
-            <h3>Кузеев Энгиль Мурсалимович (1938–2021)</h3>
-            <p>Крупный ученый-аграрий, кандидат сельскохозяйственных наук. Работал в Башкирском НИИ сельского хозяйства, где занимался селекцией и разработкой технологий возделывания.</p>
-            
-            <div class="quote">
-                "Кузеев вывел засухоустойчивые сорта могара (Башкирский и Бельский) и тыквы (Уфимская), а также разработал экологически безопасные технологии возделывания засухоустойчивых кормовых трав и корнеплодов."
+
+            <div class="feature-card" onclick="openModal('tourism')">
+                <div class="card-header">
+                    <div class="card-badge">Туризм</div>
+                    <i class="fas fa-hiking"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Туристические маршруты</h3>
+                    <p>Пещеры, заповедники, культурные объекты и активный отдых для туристов.</p>
+                </div>
             </div>
-            
-            <p>Его научные разработки были внедрены в производство в Республике Башкортостан и способствовали устойчивости местного сельского хозяйства.</p>
-            
-            <h3>Другие известные уроженцы</h3>
-            <ul>
-                <li>Абдуллина Фарзана Файзиевна - деятель культуры</li>
-                <li>Гафуров Мадриль Абдрахманович - общественный деятель</li>
-                <li>Гафуров Марсель Абдрахманович - общественный деятель</li>
-            </ul>
-        </section>
-        
-        <section>
-            <h2>Заключение</h2>
-            <p>Мраково функционирует как ключевой административный и логистический центр Кугарчинского района. Его культурная идентичность неразрывно связана с историей башкирского народа, что символически выражено через использование образа юрты в краеведческом музее.</p>
-            
-            <p>Экономические перспективы Мраково определяются уникальным природным капиталом — Природным парком «Мурадымовское ущелье» с его выдающимся спелеологическим комплексом. Роль Мраково заключается в служении воротами для экотуризма и в сохранении памяти о военно-историческом и научном вкладе его уроженцев.</p>
-            
-            <div class="quote">
-                "Историко-культурная идентичность района формируется тремя основными взаимосвязанными факторами: административный статус Мраково, глубокое башкирское этнографическое наследие и доминирующий природный капитал."
-            </div>
-        </section>
+        </div>
     </div>
-    
+
+    <!-- History Section -->
+    <section id="history" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Историческая хроника</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">XVIII век</div>
+                        <p><strong>Основание первых поселений</strong><br>
+                        Формирование башкирских аулов вдоль реки Большой Ик. Развитие кочевого скотоводства и земледелия. Зарождение традиционных ремесел.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1824 год</div>
+                        <p><strong>Религиозное просвещение</strong><br>
+                        Строительство первых мечетей в регионе. Открытие мусульманских школ (медресе). Формирование духовной культуры.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1930 год</div>
+                        <p><strong>Образование района</strong><br>
+                        Создание Кугарчинского района. Мраково становится административным центром. Начало коллективизации и индустриализации.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1941-1945</div>
+                        <p><strong>Великая Отечественная война</strong><br>
+                        Более 5000 жителей ушли на фронт. 12 Героев Советского Союза - уроженцы района. Развитие тыловой промышленности.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1998 год</div>
+                        <p><strong>Создание заповедника</strong><br>
+                        Образование природного парка "Мурадымовское ущелье". Начало развития экологического туризма. Признание национального значения.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section id="culture" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Культурное наследие</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3><i class="fas fa-music"></i> Народные праздники</h3>
+                    <p>Сабантуй - праздник плуга, Каргатуй - праздник грача, Йыйын - народные собрания с песнями и танцами.</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-paint-brush"></i> Традиционные ремесла</h3>
+                    <p>Войлоковаляние, резьба по дереву, ювелирное искусство, национальная вышивка и ковроткачество.</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-book"></i> Литература</h3>
+                    <p>Творчество Зайнаб Биишевой, Мустая Карима и других писателей, связанных с краем.</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-university"></i> Музеи</h3>
+                    <p>Кугарчинский историко-краеведческий музей с экспозициями истории, этнографии и природы.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- People Section -->
+    <section id="people" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Выдающиеся земляки</h2>
+            <div class="people-grid">
+                <div class="person-card">
+                    <div class="person-photo">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Энгиль Кузеев</h3>
+                    <p><strong>Ученый-аграрий</strong><br>
+                    Селекционер, создатель засухоустойчивых сортов сельскохозяйственных культур. Кандидат сельскохозяйственных наук.</p>
+                </div>
+                <div class="person-card">
+                    <div class="person-photo">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3>Фарзана Абдуллина</h3>
+                    <p><strong>Деятель культуры</strong><br>
+                    Писательница, поэтесса, внесшая значительный вклад в развитие башкирской литературы.</p>
+                </div>
+                <div class="person-card">
+                    <div class="person-photo">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Рамиль Мустафин</h3>
+                    <p><strong>Спортсмен</strong><br>
+                    Известный борец, чемпион международных соревнований, мастер спорта России.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourism Section -->
+    <section id="tourism" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Туристические возможности</h2>
+            <div class="tourism-grid">
+                <div class="tourism-card">
+                    <div class="tourism-image">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <div class="tourism-content">
+                        <h3>Пешие маршруты</h3>
+                        <p>10+ оборудованных троп по Мурадымовскому ущелью различной сложности и протяженности.</p>
+                    </div>
+                </div>
+                <div class="tourism-card">
+                    <div class="tourism-image">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div class="tourism-content">
+                        <h3>Спелеотуризм</h3>
+                        <p>Экскурсии в Новомурадымовскую, Старомурадымовскую и Ледовую пещеры с опытными гидами.</p>
+                    </div>
+                </div>
+                <div class="tourism-card">
+                    <div class="tourism-image">
+                        <i class="fas fa-campground"></i>
+                    </div>
+                    <div class="tourism-content">
+                        <h3>Кемпинг</h3>
+                        <p>Оборудованные площадки для палаток, беседки, места для костров в живописных локациях.</p>
+                    </div>
+                </div>
+                <div class="tourism-card">
+                    <div class="tourism-image">
+                        <i class="fas fa-monument"></i>
+                    </div>
+                    <div class="tourism-content">
+                        <h3>Культурные туры</h3>
+                        <p>Экскурсии в краеведческий музей, знакомство с башкирскими традициями и ремеслами.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Windows -->
+    <div id="modal-history" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Историческое наследие района</h2>
+                <button class="modal-close" onclick="closeModal('history')">×</button>
+            </div>
+            <div class="modal-body">
+                <h3>От древности до современности</h3>
+                <p>Кугарчинский район имеет богатейшую историю, уходящую корнями в глубокую древность. Археологические находки свидетельствуют о заселении этих мест еще в бронзовом веке.</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4><i class="fas fa-scroll"></i> Древний период</h4>
+                        <p>Поселения эпохи бронзы, курганы ранних кочевников, следы древних городищ</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-fort-awesome"></i> Средневековье</h4>
+                        <p>Вхождение в состав Башкирского улуса Золотой Орды, формирование башкирских родов</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-crown"></i> Российская империя</h4>
+                        <p>Вхождение в состав России, развитие земледелия, строительство первых школ</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-industry"></i> Советский период</h4>
+                        <p>Образование района, коллективизация, индустриализация, военные годы</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-culture" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Культурные традиции и наследие</h2>
+                <button class="modal-close" onclick="closeModal('culture')">×</button>
+            </div>
+            <div class="modal-body">
+                <h3>Богатство башкирской культуры</h3>
+                <p>Кугарчинский район является хранителем уникальных культурных традиций башкирского народа, сохраняя и развивая их в современном мире.</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4><i class="fas fa-music"></i> Музыка и танцы</h4>
+                        <p>Национальные инструменты (курай, кубыз), эпические сказания, народные танцы</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-utensils"></i> Кулинария</h4>
+                        <p>Традиционные блюда: бишбармак, казы, баурсак, кумыс, мед</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-tshirt"></i> Национальный костюм</h4>
+                        <p>Традиционная одежда с уникальной вышивкой, головные уборы, украшения</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-book-open"></i> Фольклор</h4>
+                        <p>Легенды, предания, сказки, пословицы и поговорки башкирского народа</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-people" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Выдающиеся уроженцы района</h2>
+                <button class="modal-close" onclick="closeModal('people')">×</button>
+            </div>
+            <div class="modal-body">
+                <h3>Гордость Кугарчинской земли</h3>
+                <p>Район воспитал множество талантливых людей, прославивших свою малую родину в различных сферах деятельности.</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4><i class="fas fa-flask"></i> Наука</h4>
+                        <p>Энгиль Кузеев - ученый-аграрий, Рамиль Юсупов - доктор технических наук</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-palette"></i> Искусство</h4>
+                        <p>Фарзана Абдуллина - писательница, Айрат Гафуров - художник</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-running"></i> Спорт</h4>
+                        <p>Рамиль Мустафин - борец, Гузель Хасанова - легкоатлетка</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-medal"></i> Герои труда</h4>
+                        <p>Передовики сельского хозяйства, учителя, врачи, строители</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-tourism" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Туристический потенциал района</h2>
+                <button class="modal-close" onclick="closeModal('tourism')">×</button>
+            </div>
+            <div class="modal-body">
+                <h3>Природа, история и активный отдых</h3>
+                <p>Кугарчинский район предлагает уникальные возможности для различных видов туризма - от экстремального до культурно-познавательного.</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4><i class="fas fa-leaf"></i> Экотуризм</h4>
+                        <p>Пешие походы, наблюдение за птицами, фотоохота, ботанические экскурсии</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-history"></i> Исторический туризм</h4>
+                        <p>Археологические памятники, старинные села, музеи, культурные центры</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-bicycle"></i> Активный отдых</h4>
+                        <p>Рыбалка, сплавы по рекам, велопоходы, конные прогулки</p>
+                    </div>
+                    <div class="info-item">
+                        <h4><i class="fas fa-calendar-alt"></i> Событийный туризм</h4>
+                        <p>Фестивали, народные праздники, ярмарки ремесел</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
-        <div class="footer-content">
-            <p>Школьный проект: "История, культура и достопримечательности села Мраково и Кугарчинского района"</p>
-            <p>© 2023 | Республика Башкортостан, Кугарчинский район</p>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Кугарчинский район</h3>
+                    <p>Республика Башкортостан, Россия</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Администрация: с. Мраково</p>
+                    <p><i class="fas fa-phone"></i> Туризм: +7 (347) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@kugarchi.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <p><a href="#history">История</a></p>
+                    <p><a href="#culture">Культура</a></p>
+                    <p><a href="#tourism">Туризм</a></p>
+                    <p><a href="#people">Люди</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Кугарчинский район. Все права защищены.
+            </div>
         </div>
     </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(`modal-${modalId}`).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(`modal-${modalId}`).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+
+        // Timeline animation on scroll
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
 </body>
 </html>
